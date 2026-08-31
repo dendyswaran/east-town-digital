@@ -16,7 +16,7 @@ export const site = {
   },
   work: {
     eyebrow: 'Selected work',
-    headline: 'Five systems in production.',
+    headline: 'Four systems in production.',
   },
   capabilities: {
     eyebrow: 'What we do',

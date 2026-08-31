@@ -12,7 +12,7 @@ describe('Work section', () => {
 
   it('renders the section headline', () => {
     render(<Work />)
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Five systems in production.')
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Four systems in production.')
   })
 
   it('renders Koki featured card with link', () => {
@@ -21,7 +21,7 @@ describe('Work section', () => {
     expect(kokiLink).toHaveAttribute('href', 'https://koki.easttowndigital.com')
   })
 
-  it('renders all five work items', () => {
+  it('renders all four work items', () => {
     render(<Work />)
     for (const item of work) {
       expect(screen.getByText(item.name)).toBeInTheDocument()
@@ -41,7 +41,6 @@ describe('Work section', () => {
     expect(screen.getByAltText('Koki screenshot')).toHaveAttribute('src', featuredWork.image)
     expect(screen.queryByAltText('Cinelight screenshot')).not.toBeInTheDocument()
     expect(screen.queryByAltText('Amari Travel screenshot')).not.toBeInTheDocument()
-    expect(screen.queryByAltText('procurite.com screenshot')).not.toBeInTheDocument()
     expect(screen.queryByAltText('Government finance platform screenshot')).not.toBeInTheDocument()
   })
 
@@ -50,7 +49,6 @@ describe('Work section', () => {
     expect(screen.getByText('Construction')).toBeInTheDocument()
     expect(screen.getByText('Operations')).toBeInTheDocument()
     expect(screen.getByText('Travel')).toBeInTheDocument()
-    expect(screen.getByText('Procurement')).toBeInTheDocument()
     expect(screen.getByText('Public sector')).toBeInTheDocument()
   })
 })

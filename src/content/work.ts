@@ -35,14 +35,6 @@ export const work: WorkItem[] = [
     image: '/work/amari-travel.png',
   },
   {
-    id: 'procurite',
-    name: 'procurite.com',
-    blurb: 'Procure-to-pay web + Android + iOS.',
-    sector: 'Procurement',
-    href: 'https://procurite.com',
-    image: '/work/procurite.png',
-  },
-  {
     id: 'gov-finance',
     name: 'Government finance platform',
     blurb: 'On-prem financial monitoring that replaced spreadsheets for a government education body.',

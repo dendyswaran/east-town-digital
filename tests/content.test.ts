@@ -24,7 +24,7 @@ describe('Site content', () => {
   })
 
   it('work section headline is locked', () => {
-    expect(site.work.headline).toBe('Five systems in production.')
+    expect(site.work.headline).toBe('Four systems in production.')
   })
 
   it('contact headline is locked', () => {
@@ -33,13 +33,13 @@ describe('Site content', () => {
 })
 
 describe('Work items', () => {
-  it('has exactly five work items', () => {
-    expect(work).toHaveLength(5)
+  it('has exactly four work items', () => {
+    expect(work).toHaveLength(4)
   })
 
   it('has correct work ids', () => {
     const ids = work.map((w) => w.id)
-    expect(ids).toEqual(['koki', 'cinelight', 'amari-travel', 'procurite', 'gov-finance'])
+    expect(ids).toEqual(['koki', 'cinelight', 'amari-travel', 'gov-finance'])
   })
 
   it('Koki is featured', () => {
@@ -61,10 +61,6 @@ describe('Work items', () => {
     expect(amari?.href).toBe('https://amaritravel.co.id')
   })
 
-  it('procurite has correct link', () => {
-    const procurite = work.find((w) => w.id === 'procurite')
-    expect(procurite?.href).toBe('https://procurite.com')
-  })
 })
 
 describe('Capabilities', () => {
