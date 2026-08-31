@@ -20,7 +20,7 @@ Out of scope: CMS, blog, case-study subpages, language toggle, contact form, aut
 
 1. **Sticky nav**: wordmark East Town Digital; links Work, Capabilities, Contact (smooth-scroll #work #capabilities #contact); ghost Email + solid WhatsApp
 2. **Hero**: eyebrow East Town Digital. H1 EXACTLY `Bringing operations to life`. Support EXACTLY `We design and build the operational software companies run on.` Email + WhatsApp pills. No demo widget.
-3. **Work**: eyebrow Selected work. h2 `Five systems in production.` One large card Koki + four smaller. Large: screenshot, name, one-line, sector tag. Small: name, one-line, sector, optional thumb.
+3. **Work**: eyebrow Selected work. h2 `Four systems in production.` One large card Koki + three smaller. Large: screenshot, name, one-line, sector tag. Small: name, one-line, sector, optional thumb.
 4. **Capabilities**: eyebrow What we do. Three cards: Product engineering; Data and AI; Platforms.
 5. **Contact**: black band. Headline `Start a project.` WhatsApp https://wa.me/62817131366 with prefilled `Hello East Town Digital — I'd like to talk about a project.` Email mailto:dendyswaran@gmail.com. Subline Jakarta, Indonesia.
 6. **Footer**: three columns (studio / work anchors / contact). No 60-link matrix.
@@ -30,7 +30,6 @@ Out of scope: CMS, blog, case-study subpages, language toggle, contact form, aut
 - **Large Koki**: Construction project finance, live. Link https://koki.easttowndigital.com. Blurb: Project finance for the field: budgets, invoicing, and expense capture in one live system. Sector Construction. image /work/koki.png featured true
 - **Cinelight**: Equipment rental operations. Blurb: Quotation, delivery orders, invoices, and inventory for equipment rental. Sector Operations. href null
 - **Amari Travel**: Travel brand site. Blurb: A travel brand site for umroh and leisure, rebuilt as a fast marketing surface. Sector Travel. Link https://amaritravel.co.id
-- **procurite.com**: Procure-to-pay web + Android + iOS. Sector Procurement. Link https://procurite.com
 - **Government finance platform**: On-prem financial monitoring that replaced spreadsheets for a government education body. Sector Public sector. href null. NEVER say BP3IP, MONIKA, SAKTI, or the agency name.
 
 ## FORBIDDEN on the page

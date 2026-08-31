@@ -94,6 +94,10 @@ describe('Forbidden names', () => {
       site.hero.headline,
       site.hero.support,
       site.hero.eyebrow,
+      site.hero.nowShipping,
+      site.hero.visual.alt,
+      site.hero.visual.title,
+      site.hero.visual.caption,
       site.work.eyebrow,
       site.work.headline,
       site.capabilities.eyebrow,
@@ -105,5 +109,7 @@ describe('Forbidden names', () => {
     for (const forbidden of FORBIDDEN_NAMES) {
       expect(allContent.toLowerCase()).not.toContain(forbidden.toLowerCase())
     }
+    expect(allContent.toLowerCase()).not.toContain('pgn-qa')
+    expect(allContent.toLowerCase()).not.toContain('recording-analyzer')
   })
 })
