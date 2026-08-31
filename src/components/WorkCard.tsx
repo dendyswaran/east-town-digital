@@ -1,4 +1,4 @@
-import { WorkItem } from '@/content/work'
+import { sectorPillClass, WorkItem } from '@/content/work'
 
 interface WorkCardProps {
   item: WorkItem
@@ -18,7 +18,11 @@ export function WorkCard({ item, featured }: WorkCardProps) {
         </div>
       )}
       <div className="p-6">
-        <span className="text-xs text-eyebrow">{item.sector}</span>
+        <span
+          className={`inline-flex rounded-full px-2.5 py-0.5 text-[12px] font-normal ${sectorPillClass[item.sector] ?? 'bg-raised text-eyebrow'}`}
+        >
+          {item.sector}
+        </span>
         <h3 className={`font-light text-headline mt-1 ${featured ? 'text-2xl' : 'text-lg'}`}>
           {item.name}
         </h3>

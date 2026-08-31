@@ -44,11 +44,19 @@ describe('Work section', () => {
     expect(screen.queryByAltText('Government finance platform screenshot')).not.toBeInTheDocument()
   })
 
-  it('renders sector tags', () => {
+  it('renders sector tags as distinct colored pills', () => {
     render(<Work />)
-    expect(screen.getByText('Construction')).toBeInTheDocument()
-    expect(screen.getByText('Operations')).toBeInTheDocument()
-    expect(screen.getByText('Travel')).toBeInTheDocument()
-    expect(screen.getByText('Public sector')).toBeInTheDocument()
+    const construction = screen.getByText('Construction')
+    const operations = screen.getByText('Operations')
+    const travel = screen.getByText('Travel')
+    const publicSector = screen.getByText('Public sector')
+
+    expect(construction.className).toContain('rounded-full')
+    expect(operations.className).toContain('rounded-full')
+    expect(travel.className).toContain('rounded-full')
+    expect(publicSector.className).toContain('rounded-full')
+
+    const colors = [construction, operations, travel, publicSector].map((el) => el.className)
+    expect(new Set(colors).size).toBe(4)
   })
 })
