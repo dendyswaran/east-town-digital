@@ -25,4 +25,11 @@ describe('ContactBand', () => {
     render(<ContactBand />)
     expect(screen.getByText('Jakarta, Indonesia')).toBeInTheDocument()
   })
+
+  it('uses the grainy accent as a decorative background', () => {
+    const { container } = render(<ContactBand />)
+    const accent = container.querySelector('#contact img')
+    expect(accent).toHaveAttribute('src', site.contact.accent.src)
+    expect(accent).toHaveAttribute('alt', '')
+  })
 })

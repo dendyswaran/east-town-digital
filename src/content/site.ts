@@ -30,5 +30,8 @@ export const site = {
   },
   contact: {
     headline: 'Start a project.',
+    accent: {
+      src: '/hero/contact-accent.jpg',
+    },
   },
 } as const
