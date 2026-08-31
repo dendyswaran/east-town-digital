@@ -24,6 +24,7 @@ export const work: WorkItem[] = [
     blurb: 'Quotation, delivery orders, invoices, and inventory for equipment rental.',
     sector: 'Operations',
     href: null,
+    image: '/work/cinelight.png',
   },
   {
     id: 'amari-travel',
@@ -31,6 +32,7 @@ export const work: WorkItem[] = [
     blurb: 'A travel brand site for umroh and leisure, rebuilt as a fast marketing surface.',
     sector: 'Travel',
     href: 'https://amaritravel.co.id',
+    image: '/work/amari-travel.png',
   },
   {
     id: 'procurite',
@@ -38,6 +40,7 @@ export const work: WorkItem[] = [
     blurb: 'Procure-to-pay web + Android + iOS.',
     sector: 'Procurement',
     href: 'https://procurite.com',
+    image: '/work/procurite.png',
   },
   {
     id: 'gov-finance',
@@ -45,6 +48,7 @@ export const work: WorkItem[] = [
     blurb: 'On-prem financial monitoring that replaced spreadsheets for a government education body.',
     sector: 'Public sector',
     href: null,
+    image: '/work/gov-finance.png',
   },
 ]
 

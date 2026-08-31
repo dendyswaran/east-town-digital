@@ -36,6 +36,13 @@ describe('Work section', () => {
     expect(links?.length ?? 0).toBe(0)
   })
 
+  it('renders screenshots for all five work items', () => {
+    render(<Work />)
+    for (const item of work) {
+      expect(screen.getByAltText(`${item.name} screenshot`)).toHaveAttribute('src', item.image)
+    }
+  })
+
   it('renders sector tags', () => {
     render(<Work />)
     expect(screen.getByText('Construction')).toBeInTheDocument()

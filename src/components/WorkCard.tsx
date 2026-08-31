@@ -7,17 +7,19 @@ interface WorkCardProps {
 
 export function WorkCard({ item, featured }: WorkCardProps) {
   const content = (
-    <article className={`group rounded-3xl bg-panel overflow-hidden ${featured ? '' : 'p-6'}`}>
-      {featured && item.image && (
-        <div className="aspect-[16/10] overflow-hidden bg-raised">
+    <article className="group rounded-3xl bg-panel overflow-hidden">
+      {item.image && (
+        <div
+          className={`overflow-hidden bg-raised ${featured ? 'aspect-[16/10]' : 'aspect-[16/9]'}`}
+        >
           <img
             src={item.image}
             alt={`${item.name} screenshot`}
-            className="h-full w-full object-cover transition-transform group-hover:scale-[1.02]"
+            className="h-full w-full object-cover object-top transition-transform group-hover:scale-[1.02]"
           />
         </div>
       )}
-      <div className={featured ? 'p-6' : ''}>
+      <div className="p-6">
         <span className="text-xs text-eyebrow">{item.sector}</span>
         <h3 className={`font-light text-headline mt-1 ${featured ? 'text-2xl' : 'text-lg'}`}>
           {item.name}
