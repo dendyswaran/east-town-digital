@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
-import { GridRules } from "@/components/GridRules"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -24,8 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to main content
         </a>
-        <GridRules />
-        <div className="relative z-10">{children}</div>
+        {children}
       </body>
     </html>
   )

@@ -6,12 +6,18 @@ export function Work() {
   return (
     <section id="work" className="py-24 md:py-32">
       <div className="mx-auto max-w-[1180px] px-6 lg:px-16">
-        <p className="text-[13px] text-eyebrow mb-4">
-          {site.work.eyebrow}
-        </p>
-        <h2 className="text-3xl font-light tracking-tight text-headline md:text-4xl mb-12">
-          {site.work.headline}
-        </h2>
+        <div className="mb-12">
+          <div className="flex items-center gap-6">
+            <h2
+              className="text-3xl font-light tracking-tight text-headline md:text-4xl"
+              data-motion="work-heading"
+            >
+              {site.work.headline}
+            </h2>
+            <div aria-hidden="true" className="h-px flex-1 bg-rule" data-motion="work-rule" />
+          </div>
+          <p className="mt-4 text-lg text-body md:text-xl" data-motion="work-support">{site.work.support}</p>
+        </div>
         
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="lg:col-span-7">

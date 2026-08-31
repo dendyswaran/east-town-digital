@@ -7,7 +7,7 @@ interface WorkCardProps {
 
 export function WorkCard({ item, featured }: WorkCardProps) {
   const content = (
-    <article className="group rounded-3xl bg-panel overflow-hidden">
+    <article className="group rounded-3xl bg-panel overflow-hidden" data-motion="work-card">
       {featured && item.image && (
         <div className="aspect-[16/10] overflow-hidden bg-raised">
           <img

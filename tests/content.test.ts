@@ -24,7 +24,11 @@ describe('Site content', () => {
   })
 
   it('work section headline is locked', () => {
-    expect(site.work.headline).toBe('Four systems in production.')
+    expect(site.work.headline).toBe('Selected work')
+  })
+
+  it('work section support copy is locked', () => {
+    expect(site.work.support).toBe('Four systems in production.')
   })
 
   it('contact headline is locked', () => {
@@ -94,13 +98,12 @@ describe('Forbidden names', () => {
       site.hero.headline,
       site.hero.support,
       site.hero.eyebrow,
-      site.hero.nowShipping,
       site.hero.visual.alt,
       site.hero.visual.title,
       site.hero.visual.caption,
-      site.work.eyebrow,
       site.work.headline,
-      site.capabilities.eyebrow,
+      site.work.support,
+      site.capabilities.headline,
       site.contact.headline,
       ...work.map((w) => `${w.name} ${w.blurb} ${w.sector}`),
       ...capabilities.map((c) => `${c.title} ${c.description}`),

@@ -5,13 +5,22 @@ export function Capabilities() {
   return (
     <section id="capabilities" className="py-24 md:py-32 bg-panel">
       <div className="mx-auto max-w-[1180px] px-6 lg:px-16">
-        <p className="text-[13px] text-eyebrow mb-12">{site.capabilities.eyebrow}</p>
+        <div className="mb-12 flex items-center gap-6">
+          <h2
+            className="text-3xl font-light tracking-tight text-headline md:text-4xl"
+            data-motion="capabilities-heading"
+          >
+            {site.capabilities.headline}
+          </h2>
+          <div aria-hidden="true" className="h-px flex-1 bg-rule" data-motion="capabilities-rule" />
+        </div>
 
         <div className="grid gap-6 md:grid-cols-3">
           {capabilities.map((cap) => (
             <article
               key={cap.id}
               className="group relative min-h-[420px] overflow-hidden rounded-3xl md:min-h-[480px]"
+              data-motion="capabilities-card"
             >
               <img
                 src={cap.image}

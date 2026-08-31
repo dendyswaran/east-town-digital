@@ -5,9 +5,11 @@ import { site } from '@/content/site'
 import { capabilities } from '@/content/capabilities'
 
 describe('Capabilities section', () => {
-  it('renders the section eyebrow', () => {
+  it('renders the section headline', () => {
     render(<Capabilities />)
-    expect(screen.getByText(site.capabilities.eyebrow)).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { level: 2, name: site.capabilities.headline }),
+    ).toBeInTheDocument()
   })
 
   it('renders all three capability headings', () => {

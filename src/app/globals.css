@@ -5,6 +5,7 @@
   --panel: #F5F3F1;
   --raised: #FFFFFF;
   --hairline: #E5E5E5;
+  --rule: #BDBDBD;
   --headline: #000000;
   --body: #3F3F3F;
   --eyebrow: #6B6B6B;
@@ -15,6 +16,7 @@
   --color-panel: var(--panel);
   --color-raised: var(--raised);
   --color-hairline: var(--hairline);
+  --color-rule: var(--rule);
   --color-headline: var(--headline);
   --color-body: var(--body);
   --color-eyebrow: var(--eyebrow);
@@ -29,4 +31,10 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

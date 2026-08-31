@@ -5,14 +5,16 @@ import { site } from '@/content/site'
 import { work, featuredWork } from '@/content/work'
 
 describe('Work section', () => {
-  it('renders the section eyebrow', () => {
-    render(<Work />)
-    expect(screen.getByText(site.work.eyebrow)).toBeInTheDocument()
-  })
-
   it('renders the section headline', () => {
     render(<Work />)
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Four systems in production.')
+    expect(
+      screen.getByRole('heading', { level: 2, name: site.work.headline }),
+    ).toBeInTheDocument()
+  })
+
+  it('renders the section support copy', () => {
+    render(<Work />)
+    expect(screen.getByText(site.work.support)).toBeInTheDocument()
   })
 
   it('renders Koki featured card with link', () => {

@@ -32,11 +32,6 @@ describe('Hero', () => {
     expect(emailLink).toHaveAttribute('href', site.email.href)
   })
 
-  it('renders the now-shipping product line', () => {
-    render(<Hero />)
-    expect(screen.getByText(site.hero.nowShipping)).toBeInTheDocument()
-  })
-
   it('renders the hero visual with a public-safe alt', () => {
     render(<Hero />)
     const image = screen.getByRole('img', { name: site.hero.visual.alt })

@@ -5,12 +5,12 @@ export function Footer() {
     <footer className="py-16 bg-canvas border-t border-hairline">
       <div className="mx-auto max-w-[1180px] px-6 lg:px-16">
         <div className="grid gap-10 sm:grid-cols-3">
-          <div>
+          <div data-motion="footer-item">
             <p className="font-light text-headline">{site.name}</p>
             <p className="text-sm text-eyebrow mt-2">{site.location}</p>
           </div>
           
-          <div>
+          <div data-motion="footer-item">
             <p className="text-[13px] text-eyebrow mb-4">Work</p>
             <nav className="flex flex-col gap-2">
               <a href="#work" className="text-sm text-body hover:text-headline transition-colors">
@@ -22,7 +22,7 @@ export function Footer() {
             </nav>
           </div>
           
-          <div>
+          <div data-motion="footer-item">
             <p className="text-[13px] text-eyebrow mb-4">Contact</p>
             <nav className="flex flex-col gap-2">
               <a href="#contact" className="text-sm text-body hover:text-headline transition-colors">
@@ -46,7 +46,7 @@ export function Footer() {
           </div>
         </div>
         
-        <div className="mt-12 pt-8 border-t border-hairline">
+        <div className="mt-12 pt-8 border-t border-hairline" data-motion="footer-item">
           <p className="text-xs text-eyebrow">
             © {new Date().getFullYear()} {site.name}
           </p>

@@ -1,0 +1,54 @@
+import { describe, it, expect } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { Nav } from '@/components/Nav'
+import { Hero } from '@/components/Hero'
+import { Work } from '@/components/Work'
+import { Capabilities } from '@/components/Capabilities'
+import { ContactBand } from '@/components/ContactBand'
+import { Footer } from '@/components/Footer'
+import { site } from '@/content/site'
+
+describe('Motion hooks', () => {
+  it('Nav exposes nav motion hook', () => {
+    render(<Nav />)
+    expect(document.querySelector('[data-motion="nav"]')).toBeInTheDocument()
+  })
+
+  it('Hero exposes hero motion hooks', () => {
+    render(<Hero />)
+    expect(document.querySelectorAll('[data-motion="hero-item"]')).toHaveLength(4)
+    expect(document.querySelector('[data-motion="hero-visual"]')).toBeInTheDocument()
+  })
+
+  it('Work exposes heading, rule, support, and card hooks', () => {
+    render(<Work />)
+    expect(
+      screen.getByRole('heading', { level: 2, name: site.work.headline }),
+    ).toHaveAttribute('data-motion', 'work-heading')
+    expect(document.querySelector('[data-motion="work-rule"]')).toBeInTheDocument()
+    expect(document.querySelector('[data-motion="work-support"]')).toHaveTextContent(
+      site.work.support,
+    )
+    expect(document.querySelectorAll('[data-motion="work-card"]')).toHaveLength(4)
+  })
+
+  it('Capabilities exposes heading, rule, and card hooks', () => {
+    render(<Capabilities />)
+    expect(
+      screen.getByRole('heading', { level: 2, name: site.capabilities.headline }),
+    ).toHaveAttribute('data-motion', 'capabilities-heading')
+    expect(document.querySelector('[data-motion="capabilities-rule"]')).toBeInTheDocument()
+    expect(document.querySelectorAll('[data-motion="capabilities-card"]')).toHaveLength(3)
+  })
+
+  it('Contact exposes background and item hooks', () => {
+    render(<ContactBand />)
+    expect(document.querySelector('[data-motion="contact-bg"]')).toBeInTheDocument()
+    expect(document.querySelectorAll('[data-motion="contact-item"]')).toHaveLength(3)
+  })
+
+  it('Footer exposes footer item hooks', () => {
+    render(<Footer />)
+    expect(document.querySelectorAll('[data-motion="footer-item"]')).toHaveLength(4)
+  })
+})

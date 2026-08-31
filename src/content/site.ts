@@ -13,7 +13,6 @@ export const site = {
     eyebrow: 'East Town Digital',
     headline: 'Bringing operations to life',
     support: 'We design and build the operational software companies run on.',
-    nowShipping: 'In production now: field-agent quality scoring from call recordings.',
     visual: {
       src: '/hero/field-agent-qa.jpg',
       alt: 'Field-agent quality scoring visual',
@@ -22,11 +21,11 @@ export const site = {
     },
   },
   work: {
-    eyebrow: 'Selected work',
-    headline: 'Four systems in production.',
+    headline: 'Selected work',
+    support: 'Four systems in production.',
   },
   capabilities: {
-    eyebrow: 'What we do',
+    headline: 'What we do',
   },
   contact: {
     headline: 'Start a project.',

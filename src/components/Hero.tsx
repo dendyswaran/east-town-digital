@@ -7,12 +7,12 @@ export function Hero() {
       <div className="mx-auto max-w-[1180px] px-6 lg:px-16">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <p className="mb-6 text-[13px] text-eyebrow">{site.hero.eyebrow}</p>
-            <h1 className="text-4xl font-light tracking-tight text-headline md:text-5xl lg:text-6xl">
+            <p className="mb-6 text-[13px] text-eyebrow" data-motion="hero-item">{site.hero.eyebrow}</p>
+            <h1 className="text-4xl font-light tracking-tight text-headline md:text-5xl lg:text-6xl" data-motion="hero-item">
               {site.hero.headline}
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-body md:text-xl">{site.hero.support}</p>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <p className="mt-6 max-w-xl text-lg text-body md:text-xl" data-motion="hero-item">{site.hero.support}</p>
+            <div className="mt-10 flex flex-wrap gap-4" data-motion="hero-item">
               <PillLink href={site.email.href} variant="ghost">
                 {site.email.label}
               </PillLink>
@@ -25,10 +25,9 @@ export function Hero() {
                 {site.whatsapp.label}
               </PillLink>
             </div>
-            <p className="mt-6 max-w-md text-sm text-eyebrow">{site.hero.nowShipping}</p>
           </div>
 
-          <figure className="relative overflow-hidden rounded-[24px]">
+          <figure className="relative overflow-hidden rounded-[24px]" data-motion="hero-visual">
             <img
               src={site.hero.visual.src}
               alt={site.hero.visual.alt}
