@@ -8,10 +8,8 @@ interface WorkCardProps {
 export function WorkCard({ item, featured }: WorkCardProps) {
   const content = (
     <article className="group rounded-3xl bg-panel overflow-hidden">
-      {item.image && (
-        <div
-          className={`overflow-hidden bg-raised ${featured ? 'aspect-[16/10]' : 'aspect-[16/9]'}`}
-        >
+      {featured && item.image && (
+        <div className="aspect-[16/10] overflow-hidden bg-raised">
           <img
             src={item.image}
             alt={`${item.name} screenshot`}

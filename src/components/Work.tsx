@@ -18,7 +18,7 @@ export function Work() {
             <WorkCard item={featuredWork} featured />
           </div>
           
-          <div className="lg:col-span-5 grid gap-6 sm:grid-cols-2">
+          <div className="lg:col-span-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
             {otherWork.map((item) => (
               <WorkCard key={item.id} item={item} />
             ))}

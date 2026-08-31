@@ -36,11 +36,13 @@ describe('Work section', () => {
     expect(links?.length ?? 0).toBe(0)
   })
 
-  it('renders screenshots for all five work items', () => {
+  it('renders a screenshot only on the featured Koki card', () => {
     render(<Work />)
-    for (const item of work) {
-      expect(screen.getByAltText(`${item.name} screenshot`)).toHaveAttribute('src', item.image)
-    }
+    expect(screen.getByAltText('Koki screenshot')).toHaveAttribute('src', featuredWork.image)
+    expect(screen.queryByAltText('Cinelight screenshot')).not.toBeInTheDocument()
+    expect(screen.queryByAltText('Amari Travel screenshot')).not.toBeInTheDocument()
+    expect(screen.queryByAltText('procurite.com screenshot')).not.toBeInTheDocument()
+    expect(screen.queryByAltText('Government finance platform screenshot')).not.toBeInTheDocument()
   })
 
   it('renders sector tags', () => {
