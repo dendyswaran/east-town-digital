@@ -1,11 +1,21 @@
+import { Nav } from '@/components/Nav'
+import { Hero } from '@/components/Hero'
+import { Work } from '@/components/Work'
+import { Capabilities } from '@/components/Capabilities'
+import { ContactBand } from '@/components/ContactBand'
+import { Footer } from '@/components/Footer'
+
 export default function Home() {
   return (
-    <main id="main" className="flex-1">
-      <div className="mx-auto max-w-[1180px] px-6 lg:px-16 py-32">
-        <h1 className="text-4xl font-light tracking-tight text-headline">
-          East Town Digital
-        </h1>
-      </div>
-    </main>
+    <>
+      <Nav />
+      <main id="main">
+        <Hero />
+        <Work />
+        <Capabilities />
+        <ContactBand />
+      </main>
+      <Footer />
+    </>
   )
 }
