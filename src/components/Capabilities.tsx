@@ -5,7 +5,7 @@ export function Capabilities() {
   return (
     <section id="capabilities" className="py-24 md:py-32 bg-panel">
       <div className="mx-auto max-w-[1180px] px-6 lg:px-16">
-        <p className="text-xs text-eyebrow mb-12">{site.capabilities.eyebrow}</p>
+        <p className="text-[13px] text-eyebrow mb-12">{site.capabilities.eyebrow}</p>
 
         <div className="grid gap-6 md:grid-cols-3">
           {capabilities.map((cap) => (

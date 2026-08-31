@@ -11,7 +11,7 @@ export function Footer() {
           </div>
           
           <div>
-            <p className="text-xs uppercase tracking-wide text-eyebrow mb-4">Work</p>
+            <p className="text-[13px] text-eyebrow mb-4">Work</p>
             <nav className="flex flex-col gap-2">
               <a href="#work" className="text-sm text-body hover:text-headline transition-colors">
                 Work
@@ -23,7 +23,7 @@ export function Footer() {
           </div>
           
           <div>
-            <p className="text-xs uppercase tracking-wide text-eyebrow mb-4">Contact</p>
+            <p className="text-[13px] text-eyebrow mb-4">Contact</p>
             <nav className="flex flex-col gap-2">
               <a href="#contact" className="text-sm text-body hover:text-headline transition-colors">
                 Contact

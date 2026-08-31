@@ -6,7 +6,7 @@ export function Hero() {
     <section className="py-24 md:py-32 lg:py-40">
       <div className="mx-auto max-w-[1180px] px-6 lg:px-16">
         <div className="max-w-3xl">
-          <p className="text-xs uppercase tracking-wide text-eyebrow mb-6">
+          <p className="text-[13px] text-eyebrow mb-6">
             {site.hero.eyebrow}
           </p>
           <h1 className="text-4xl font-light tracking-tight text-headline md:text-5xl lg:text-6xl">
