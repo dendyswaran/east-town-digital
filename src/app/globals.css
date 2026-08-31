@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #FDFCFC;
+  --panel: #F5F3F1;
+  --raised: #FFFFFF;
+  --hairline: #E5E5E5;
+  --headline: #000000;
+  --body: #3F3F3F;
+  --eyebrow: #6B6B6B;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-hairline: var(--hairline);
+  --color-headline: var(--headline);
+  --color-body: var(--body);
+  --color-eyebrow: var(--eyebrow);
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
