@@ -1,0 +1,41 @@
+import { describe, it, expect } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { Nav } from '@/components/Nav'
+import { site } from '@/content/site'
+
+describe('Nav', () => {
+  it('renders the wordmark', () => {
+    render(<Nav />)
+    expect(screen.getByText('East Town Digital')).toBeInTheDocument()
+  })
+
+  it('renders Work link with correct href', () => {
+    render(<Nav />)
+    const workLink = screen.getByRole('link', { name: /^work$/i })
+    expect(workLink).toHaveAttribute('href', '#work')
+  })
+
+  it('renders Capabilities link with correct href', () => {
+    render(<Nav />)
+    const capabilitiesLink = screen.getByRole('link', { name: /capabilities/i })
+    expect(capabilitiesLink).toHaveAttribute('href', '#capabilities')
+  })
+
+  it('renders Contact link with correct href', () => {
+    render(<Nav />)
+    const contactLink = screen.getByRole('link', { name: /^contact$/i })
+    expect(contactLink).toHaveAttribute('href', '#contact')
+  })
+
+  it('renders WhatsApp pill with correct href', () => {
+    render(<Nav />)
+    const whatsappLink = screen.getByRole('link', { name: /whatsapp/i })
+    expect(whatsappLink).toHaveAttribute('href', site.whatsapp.href)
+  })
+
+  it('renders Email pill with correct href', () => {
+    render(<Nav />)
+    const emailLink = screen.getByRole('link', { name: /email/i })
+    expect(emailLink).toHaveAttribute('href', site.email.href)
+  })
+})
