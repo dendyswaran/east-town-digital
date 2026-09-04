@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { site } from '@/content/site'
 
 export function Footer() {
@@ -6,7 +7,13 @@ export function Footer() {
       <div className="mx-auto max-w-[1180px] px-6 lg:px-16">
         <div className="grid gap-10 sm:grid-cols-3">
           <div data-motion="footer-item">
-            <p className="font-light text-headline">{site.name}</p>
+            <Image
+              src="/brand/etd-logo-light.png"
+              alt="East Town Digital"
+              width={220}
+              height={50}
+              className="h-8 w-auto"
+            />
             <p className="text-sm text-eyebrow mt-2">{site.location}</p>
           </div>
           

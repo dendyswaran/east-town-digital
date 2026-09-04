@@ -3,9 +3,11 @@ import { render, screen } from '@testing-library/react'
 import { Footer } from '@/components/Footer'
 
 describe('Footer', () => {
-  it('renders studio name', () => {
+  it('renders studio logo', () => {
     render(<Footer />)
-    expect(screen.getByText('East Town Digital')).toBeInTheDocument()
+    const logo = screen.getByRole('img', { name: 'East Town Digital' })
+    expect(logo).toBeInTheDocument()
+    expect(logo).toHaveAttribute('src', expect.stringContaining('etd-logo-light'))
   })
 
   it('renders work anchor link', () => {

@@ -4,9 +4,19 @@ import { Nav } from '@/components/Nav'
 import { site } from '@/content/site'
 
 describe('Nav', () => {
-  it('renders the wordmark', () => {
+  it('renders the brand mark and wordmark link', () => {
     render(<Nav />)
-    expect(screen.getByText('East Town Digital')).toBeInTheDocument()
+    const homeLink = screen.getByRole('link', { name: 'East Town Digital' })
+    expect(homeLink).toHaveAttribute('href', '/')
+    const mark = homeLink.querySelector('img')
+    expect(mark).toBeTruthy()
+    expect(mark).toHaveAttribute('src', expect.stringContaining('etd-mark-icon'))
+  })
+
+  it('links the logo to home', () => {
+    render(<Nav />)
+    const homeLink = screen.getByRole('link', { name: 'East Town Digital' })
+    expect(homeLink).toHaveAttribute('href', '/')
   })
 
   it('renders Work link with correct href', () => {

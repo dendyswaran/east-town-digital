@@ -31,6 +31,7 @@ export const site = {
     headline: 'Start a project.',
     accent: {
       src: '/hero/contact-accent.jpg',
+      alt: 'Warm textured background for the contact section',
     },
   },
 } as const

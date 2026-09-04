@@ -5,7 +5,7 @@ export function ContactBand() {
     <section id="contact" className="relative overflow-hidden py-24 md:py-32">
       <img
         src={site.contact.accent.src}
-        alt=""
+        alt={site.contact.accent.alt}
         className="absolute inset-0 h-full w-full object-cover"
         data-motion="contact-bg"
       />
