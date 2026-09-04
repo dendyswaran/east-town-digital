@@ -80,21 +80,21 @@ describe('Capabilities', () => {
 
 
 describe('Showcase', () => {
-  it('has three how-we-ship steps aligned to capabilities', () => {
+  it('has three how-we-ship process steps', () => {
     expect(site.showcase.steps).toHaveLength(3)
     expect(site.showcase.steps.map((s) => s.id)).toEqual([
-      'product-engineering',
-      'data-ai',
-      'platforms',
+      'listen',
+      'model',
+      'ship',
     ])
   })
 
   it('uses dedicated thematic showcase visuals', () => {
     const srcs = site.showcase.steps.map((s) => s.visual.src)
     expect(srcs).toEqual([
-      '/showcase/product-engineering.png',
-      '/showcase/data-ai.png',
-      '/showcase/platforms.png',
+      '/showcase/listen.png',
+      '/showcase/model.png',
+      '/showcase/ship.png',
     ])
   })
 })
