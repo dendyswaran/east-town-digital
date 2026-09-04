@@ -1,14 +1,32 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { site } from '@/content/site'
 import { PillLink } from './PillLink'
 
 export function Nav() {
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
-    <header className="sticky top-0 z-50 bg-canvas/95 backdrop-blur-sm" data-motion="nav">
-      <nav className="mx-auto flex max-w-[1180px] items-center justify-between px-6 py-4 lg:px-16">
-        <div className="flex items-center gap-10">
+    <header
+      className={`sticky top-0 z-50 transition-[background-color,backdrop-filter,box-shadow,border-color] duration-300 ${
+        scrolled
+          ? 'border-b border-hairline/80 bg-canvas/80 shadow-[0_1px_0_rgba(0,0,0,0.03)] backdrop-blur-md'
+          : 'border-b border-transparent bg-canvas/95 backdrop-blur-sm'
+      }`}
+      data-motion="nav"
+      data-scrolled={scrolled ? 'true' : 'false'}
+    >
+      <nav className="mx-auto flex max-w-[1180px] items-center justify-between px-6 py-4 md:py-5 lg:px-16">
+        <div className="flex items-center gap-10 lg:gap-12">
           <a
             href="/"
             className="inline-flex items-center gap-2.5"
@@ -27,14 +45,17 @@ export function Nav() {
               {site.name}
             </span>
           </a>
-          <div className="hidden items-center gap-8 md:flex">
-            <a href="#work" className="text-sm text-body hover:text-headline transition-colors">
+          <div className="hidden items-center gap-8 md:flex lg:gap-10">
+            <a href="#work" className="text-sm text-body transition-colors hover:text-headline">
               Work
             </a>
-            <a href="#capabilities" className="text-sm text-body hover:text-headline transition-colors">
+            <a
+              href="#capabilities"
+              className="text-sm text-body transition-colors hover:text-headline"
+            >
               Capabilities
             </a>
-            <a href="#contact" className="text-sm text-body hover:text-headline transition-colors">
+            <a href="#contact" className="text-sm text-body transition-colors hover:text-headline">
               Contact
             </a>
           </div>

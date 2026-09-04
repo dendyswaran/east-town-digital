@@ -1,14 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --canvas: #FDFCFC;
-  --panel: #F5F3F1;
+  /* Overview-inspired: clean white canvas, near-black type, light gray panels */
+  --canvas: #FFFFFF;
+  --panel: #F4F4F4;
   --raised: #FFFFFF;
   --hairline: #E5E5E5;
-  --rule: #BDBDBD;
-  --headline: #000000;
-  --body: #3F3F3F;
-  --eyebrow: #6B6B6B;
+  --rule: #D4D4D4;
+  --headline: #0A0A0A;
+  --body: #525252;
+  --eyebrow: #737373;
+  /* Brand blue reserved for logo mark only — not page chrome */
+  --accent: #1B6BFF;
+  --accent-soft: #4AA3FF;
 }
 
 @theme inline {
@@ -20,6 +24,8 @@
   --color-headline: var(--headline);
   --color-body: var(--body);
   --color-eyebrow: var(--eyebrow);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --font-sans: "Inter", system-ui, sans-serif;
 }
 
@@ -31,6 +37,12 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Motion hooks stay visible by default so delayed/failed JS never blanks content.
+   GSAP fromTo with immediateRender:false handles scroll reveals without pre-hiding. */
+[data-motion] {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

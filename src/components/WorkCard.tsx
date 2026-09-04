@@ -6,27 +6,32 @@ interface WorkCardProps {
 }
 
 export function WorkCard({ item, featured }: WorkCardProps) {
+  const showImage = Boolean(featured && item.image)
+
   const content = (
-    <article className="group rounded-3xl bg-panel overflow-hidden" data-motion="work-card">
-      {featured && item.image && (
+    <article
+      className="group overflow-hidden rounded-[28px] border border-hairline bg-panel shadow-[0_0_0_0_transparent] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_20px_48px_-20px_rgba(0,0,0,0.18)]"
+      data-motion="work-card"
+    >
+      {showImage && item.image && (
         <div className="aspect-[16/10] overflow-hidden bg-raised">
           <img
             src={item.image}
             alt={`${item.name} screenshot`}
-            className="h-full w-full object-cover object-top transition-transform group-hover:scale-[1.02]"
+            className="h-full w-full origin-center object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
         </div>
       )}
-      <div className="p-6">
+      <div className={`p-6 ${featured ? 'md:p-8' : ''}`}>
         <span
           className={`inline-flex rounded-full px-2.5 py-0.5 text-[12px] font-normal ${sectorPillClass[item.sector] ?? 'bg-raised text-eyebrow'}`}
         >
           {item.sector}
         </span>
-        <h3 className={`font-light text-headline mt-1 ${featured ? 'text-2xl' : 'text-lg'}`}>
+        <h3 className={`mt-2 font-light text-headline ${featured ? 'text-2xl md:text-3xl' : 'text-lg'}`}>
           {item.name}
         </h3>
-        <p className="text-sm text-body mt-2">{item.blurb}</p>
+        <p className="mt-2 text-sm leading-relaxed text-body md:text-[15px]">{item.blurb}</p>
       </div>
     </article>
   )
@@ -37,7 +42,7 @@ export function WorkCard({ item, featured }: WorkCardProps) {
         href={item.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="block transition-opacity hover:opacity-90"
+        className="block transition-opacity hover:opacity-95"
       >
         {content}
       </a>

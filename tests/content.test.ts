@@ -78,6 +78,27 @@ describe('Capabilities', () => {
   })
 })
 
+
+describe('Showcase', () => {
+  it('has three how-we-ship steps aligned to capabilities', () => {
+    expect(site.showcase.steps).toHaveLength(3)
+    expect(site.showcase.steps.map((s) => s.id)).toEqual([
+      'product-engineering',
+      'data-ai',
+      'platforms',
+    ])
+  })
+
+  it('uses dedicated thematic showcase visuals', () => {
+    const srcs = site.showcase.steps.map((s) => s.visual.src)
+    expect(srcs).toEqual([
+      '/showcase/product-engineering.png',
+      '/showcase/data-ai.png',
+      '/showcase/platforms.png',
+    ])
+  })
+})
+
 describe('Forbidden names', () => {
   it('FORBIDDEN_NAMES list contains all forbidden names', () => {
     expect(FORBIDDEN_NAMES).toContain('BP3IP')
@@ -101,12 +122,18 @@ describe('Forbidden names', () => {
       site.hero.visual.alt,
       site.hero.visual.title,
       site.hero.visual.caption,
+      ...site.hero.visuals.map((v) => `${v.alt} ${v.title} ${v.caption}`),
       site.work.headline,
       site.work.support,
       site.capabilities.headline,
       site.contact.headline,
       ...work.map((w) => `${w.name} ${w.blurb} ${w.sector}`),
       ...capabilities.map((c) => `${c.title} ${c.description}`),
+      site.showcase.headline,
+      site.showcase.support,
+      ...site.showcase.steps.map(
+        (s) => `${s.title} ${s.blurb} ${s.visual.alt} ${s.visual.title} ${s.visual.caption}`,
+      ),
     ].join(' ')
 
     for (const forbidden of FORBIDDEN_NAMES) {

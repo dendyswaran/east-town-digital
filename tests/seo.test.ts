@@ -24,7 +24,7 @@ describe('SEO config', () => {
   })
 
   it('exposes theme color matching canvas', () => {
-    expect(seo.themeColor).toBe('#FDFCFC')
+    expect(seo.themeColor).toBe('#FFFFFF')
   })
 
   it('lists real sameAs profiles only', () => {
