@@ -52,7 +52,7 @@ export function HeroVisual() {
 
   return (
     <figure
-      className="relative overflow-hidden rounded-[28px] border border-hairline bg-panel shadow-[0_24px_60px_-32px_rgba(0,0,0,0.25)] md:rounded-[32px]"
+      className="relative overflow-hidden rounded-[28px] border border-hairline bg-panel shadow-[0_28px_70px_-32px_rgba(0,0,0,0.7)] md:rounded-[32px]"
       data-motion="hero-visual"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -79,7 +79,7 @@ export function HeroVisual() {
         })}
       </div>
 
-      <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/35 to-transparent px-6 pb-6 pt-16 md:px-8 md:pb-8">
+      <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-6 pb-6 pt-16 md:px-8 md:pb-8">
         <div
           key={active.title}
           className="transition-opacity duration-500 ease-out"
@@ -105,7 +105,7 @@ export function HeroVisual() {
               aria-selected={i === index}
               aria-label={`Show ${visual.title}`}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === index ? 'w-4 bg-white/90' : 'w-1.5 bg-white/40 hover:bg-white/60'
+                i === index ? 'w-4 bg-accent' : 'w-1.5 bg-white/40 hover:bg-white/60'
               }`}
               onClick={() => setIndex(i)}
             />

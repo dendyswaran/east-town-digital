@@ -10,7 +10,7 @@ export function WorkCard({ item, featured }: WorkCardProps) {
 
   const content = (
     <article
-      className="group overflow-hidden rounded-[28px] border border-hairline bg-panel shadow-[0_0_0_0_transparent] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_20px_48px_-20px_rgba(0,0,0,0.18)]"
+      className="group overflow-hidden rounded-[28px] border border-hairline bg-panel shadow-[0_0_0_0_transparent] transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(0,0,0,0.55)]"
       data-motion="work-card"
     >
       {showImage && item.image && (

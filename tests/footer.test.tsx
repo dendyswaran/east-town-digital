@@ -7,7 +7,7 @@ describe('Footer', () => {
     render(<Footer />)
     const logo = screen.getByRole('img', { name: 'East Town Digital' })
     expect(logo).toBeInTheDocument()
-    expect(logo).toHaveAttribute('src', expect.stringContaining('etd-logo-light'))
+    expect(logo).toHaveAttribute('src', expect.stringContaining('etd-logo-dark'))
   })
 
   it('renders work anchor link', () => {

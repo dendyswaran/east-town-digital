@@ -49,7 +49,7 @@ export const site = {
           'We start with how work really happens: calls, queues, site visits, spreadsheets, and the exceptions that break tidy process maps.',
         visual: {
           src: '/showcase/listen.png',
-          alt: 'Abstract voice and insight filaments suggesting listening in the field',
+          alt: 'White particle field on black with a thin pink tuning curve — listening for signal',
           title: 'Listen',
           caption: 'Signal from the field before we draw a system.',
         },
@@ -61,7 +61,7 @@ export const site = {
           'Then we shape the workflow into software: roles, handoffs, money movement, and the screens people will actually use day to day.',
         visual: {
           src: '/showcase/model.png',
-          alt: 'Abstract forms assembling into an operational structure',
+          alt: 'Particle nebula with pink nodes linking into an emerging structure',
           title: 'Model',
           caption: 'Operations become a system people can run.',
         },
@@ -73,7 +73,7 @@ export const site = {
           'We put it live with identity, environments, and monitoring so the product stays up after the launch week energy fades.',
         visual: {
           src: '/showcase/ship.png',
-          alt: 'Abstract network of luminous nodes suggesting a hardened platform',
+          alt: 'Dense particle core with a pink constellation network — a hardened platform',
           title: 'Ship',
           caption: 'Live systems that stay connected under load.',
         },
@@ -91,7 +91,7 @@ export const site = {
     headline: 'Start a project.',
     accent: {
       src: '/hero/contact-accent.jpg',
-      alt: 'Warm textured background for the contact section',
+      alt: 'Subtle textured accent for the dark contact section',
     },
   },
 } as const

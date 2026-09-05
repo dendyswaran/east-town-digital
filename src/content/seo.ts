@@ -33,7 +33,7 @@ export const seo = {
   creator: 'Dendy Swarandanu',
   publisher: 'East Town Digital',
   category: 'technology',
-  themeColor: '#FFFFFF',
+  themeColor: '#0A0A0A',
   locale: 'en_US',
   ogImage: {
     url: '/og.png',

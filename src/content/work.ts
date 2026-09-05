@@ -48,8 +48,8 @@ export const featuredWork = work.find((w) => w.featured)!
 export const otherWork = work.filter((w) => !w.featured)
 
 export const sectorPillClass: Record<string, string> = {
-  Construction: 'bg-[#F3E6C8] text-[#6B4E16]',
-  Operations: 'bg-[#D7E8E4] text-[#1F4D47]',
-  Travel: 'bg-[#F3DDD4] text-[#7A3E2E]',
-  'Public sector': 'bg-[#E2E4E8] text-[#3A4050]',
+  Construction: 'bg-[#2A2418] text-[#E8D5A3]',
+  Operations: 'bg-[#1A2A28] text-[#A8D4CC]',
+  Travel: 'bg-[#2A1E1A] text-[#E0B8A8]',
+  'Public sector': 'bg-[#222428] text-[#C4C8D0]',
 }

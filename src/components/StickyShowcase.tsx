@@ -19,10 +19,45 @@ function usePrefersReducedMotion() {
   return reduced
 }
 
+function NebulaAccent() {
+  return (
+    <svg
+      aria-hidden
+      className="pointer-events-none absolute -right-2 top-0 hidden h-28 w-48 opacity-95 md:block lg:h-32 lg:w-56"
+      viewBox="0 0 192 112"
+      fill="none"
+    >
+      <path
+        d="M8 78 C 48 28, 88 92, 128 42 S 176 18, 188 36"
+        stroke="var(--accent-soft)"
+        strokeWidth="2.75"
+        strokeLinecap="round"
+        opacity="0.75"
+      />
+      <path
+        d="M8 78 C 48 28, 88 92, 128 42 S 176 18, 188 36"
+        stroke="var(--accent)"
+        strokeWidth="2.15"
+        strokeLinecap="round"
+      />
+      <circle
+        cx="128"
+        cy="42"
+        r="6.5"
+        stroke="var(--accent-soft)"
+        strokeWidth="2.25"
+        opacity="0.85"
+      />
+      <circle cx="128" cy="42" r="6" stroke="var(--accent)" strokeWidth="2" />
+      <circle cx="128" cy="42" r="2.4" fill="var(--accent)" />
+    </svg>
+  )
+}
+
 function DemoPanel({ step, reducedMotion }: { step: ShowcaseStep; reducedMotion: boolean }) {
   return (
     <figure
-      className="relative overflow-hidden rounded-[28px] border border-hairline bg-panel shadow-[0_20px_50px_-28px_rgba(0,0,0,0.22)]"
+      className="relative overflow-hidden rounded-[28px] border border-hairline bg-panel shadow-[0_24px_60px_-28px_rgba(0,0,0,0.65)]"
       data-motion="showcase-panel"
       aria-live="polite"
     >
@@ -45,7 +80,7 @@ function DemoPanel({ step, reducedMotion }: { step: ShowcaseStep; reducedMotion:
           )
         })}
       </div>
-      <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-6 pb-6 pt-16">
+      <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent px-6 pb-6 pt-16">
         <p className="text-[13px] text-white/80">{step.visual.title}</p>
         <p className="mt-1 text-sm font-light text-white">{step.visual.caption}</p>
       </figcaption>
@@ -119,11 +154,12 @@ export function StickyShowcase() {
   return (
     <section
       id="showcase"
-      className="border-y border-hairline bg-canvas py-24 md:py-32"
+      className="relative overflow-hidden border-y border-hairline bg-canvas py-24 md:py-32"
       aria-labelledby="showcase-heading"
     >
       <div className="mx-auto max-w-[1180px] px-6 lg:px-16">
-        <div className="mb-12 max-w-2xl md:mb-16" data-motion="showcase-heading">
+        <div className="relative mb-12 max-w-2xl md:mb-16" data-motion="showcase-heading">
+          <NebulaAccent />
           <h2
             id="showcase-heading"
             className="text-3xl font-light tracking-tight text-headline md:text-5xl"
@@ -150,7 +186,7 @@ export function StickyShowcase() {
                   aria-selected={selected}
                   className={`shrink-0 rounded-full px-4 py-2 text-sm transition-colors ${
                     selected
-                      ? 'bg-headline text-white'
+                      ? 'bg-accent text-white'
                       : 'border border-hairline bg-raised text-body hover:text-headline'
                   }`}
                   onClick={() => setActive(index)}
@@ -190,7 +226,7 @@ export function StickyShowcase() {
                           <span
                             className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
                               selected
-                                ? 'bg-headline shadow-[0_0_0_4px_rgba(10,10,10,0.08)]'
+                                ? 'bg-accent shadow-[0_0_0_4px_rgba(196,91,106,0.22)]'
                                 : 'bg-rule group-hover:bg-body'
                             }`}
                             aria-hidden

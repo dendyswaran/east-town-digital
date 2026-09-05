@@ -19,7 +19,7 @@ export function Nav() {
     <header
       className={`sticky top-0 z-50 transition-[background-color,backdrop-filter,box-shadow,border-color] duration-300 ${
         scrolled
-          ? 'border-b border-hairline/80 bg-canvas/80 shadow-[0_1px_0_rgba(0,0,0,0.03)] backdrop-blur-md'
+          ? 'border-b border-hairline/80 bg-canvas/80 shadow-[0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-md'
           : 'border-b border-transparent bg-canvas/95 backdrop-blur-sm'
       }`}
       data-motion="nav"
