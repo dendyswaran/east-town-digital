@@ -25,13 +25,4 @@ describe('Capabilities section', () => {
       expect(screen.getByText(cap.description)).toBeInTheDocument()
     }
   })
-
-  it('renders a background image on each capability card', () => {
-    render(<Capabilities />)
-    const images = document.querySelectorAll('#capabilities article img')
-    expect(images).toHaveLength(3)
-    capabilities.forEach((cap, index) => {
-      expect(images[index]).toHaveAttribute('src', cap.image)
-    })
-  })
 })

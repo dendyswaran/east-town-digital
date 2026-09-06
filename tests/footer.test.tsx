@@ -10,10 +10,10 @@ describe('Footer', () => {
     expect(logo).toHaveAttribute('src', expect.stringContaining('etd-logo-dark'))
   })
 
-  it('renders work anchor link', () => {
+  it('renders process anchor link', () => {
     render(<Footer />)
-    const workLink = screen.getByRole('link', { name: /^work$/i })
-    expect(workLink).toHaveAttribute('href', '#work')
+    const processLink = screen.getByRole('link', { name: /^process$/i })
+    expect(processLink).toHaveAttribute('href', '#process')
   })
 
   it('renders capabilities anchor link', () => {

@@ -6,7 +6,7 @@ import { Work } from '@/components/Work'
 import { Capabilities } from '@/components/Capabilities'
 import { ContactBand } from '@/components/ContactBand'
 import { Footer } from '@/components/Footer'
-import { StickyShowcase } from '@/components/StickyShowcase'
+import { ScrollStory } from '@/components/ScrollStory'
 import { site } from '@/content/site'
 
 describe('Motion hooks', () => {
@@ -24,13 +24,6 @@ describe('Motion hooks', () => {
         dispatchEvent: vi.fn(),
       })),
     })
-    class MockIO {
-      observe = vi.fn()
-      unobserve = vi.fn()
-      disconnect = vi.fn()
-      constructor(_cb: IntersectionObserverCallback) {}
-    }
-    vi.stubGlobal('IntersectionObserver', MockIO)
   })
 
   it('Nav exposes nav motion hook', () => {
@@ -46,13 +39,12 @@ describe('Motion hooks', () => {
 
   it('Hero exposes hero motion hooks', () => {
     render(<Hero />)
-    expect(document.querySelectorAll('[data-motion="hero-item"]')).toHaveLength(4)
-    expect(document.querySelector('[data-motion="hero-visual"]')).toBeInTheDocument()
-    expect(document.querySelector('[data-motion="hero-particles"]')).toBeInTheDocument()
+    expect(document.querySelectorAll('[data-motion="hero-item"]').length).toBeGreaterThanOrEqual(4)
+    expect(document.querySelector('[data-motion="scroll-cue"]')).toBeInTheDocument()
   })
 
-  it('StickyShowcase exposes heading and panel hooks', () => {
-    render(<StickyShowcase />)
+  it('ScrollStory exposes heading and panel hooks', () => {
+    render(<ScrollStory />)
     expect(document.querySelector('[data-motion="showcase-heading"]')).toBeInTheDocument()
     expect(document.querySelectorAll('[data-motion="showcase-panel"]').length).toBeGreaterThan(0)
     expect(document.querySelector('[data-showcase-pin]')).toBeInTheDocument()

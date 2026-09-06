@@ -30,6 +30,9 @@
   --color-accent-soft: var(--accent-soft);
   --color-brand-blue: var(--brand-blue);
   --font-sans: "Inter", system-ui, sans-serif;
+  --radius-panel: 1.75rem;
+  --max-width-page: 72rem;
+  --text-caption: 0.8125rem;
 }
 
 body {
@@ -49,41 +52,37 @@ html {
   opacity: 1;
 }
 
-/* Subtle film grain — performance-safe CSS noise overlay for dark canvas */
-.noise-overlay::before {
-  content: "";
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.vignette {
   pointer-events: none;
   position: absolute;
   inset: 0;
-  opacity: 0.035;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-  z-index: 0;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    transparent 28%,
+    var(--canvas) 82%
+  );
 }
 
-
-
-
-/* Hero soft particle layer */
-.hero-particles {
-  z-index: 0;
-}
-
-.hero-particles__img {
-  mask-image: radial-gradient(ellipse 70% 55% at 50% 40%, #000 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 50% 40%, #000 20%, transparent 75%);
+.hero-title {
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .hero-particles__img,
-  .hero-particles__curve {
-    animation: none !important;
-    opacity: 0.28;
   }
 }
 

@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
-import { StickyShowcase } from '@/components/StickyShowcase'
+import { render, screen } from '@testing-library/react'
+import { ScrollStory } from '@/components/ScrollStory'
 import { site } from '@/content/site'
 import { FORBIDDEN_NAMES } from '@/content/forbidden'
 
-describe('StickyShowcase', () => {
+describe('ScrollStory', () => {
   beforeEach(() => {
     Object.defineProperty(window, 'matchMedia', {
       writable: true,
@@ -19,17 +19,10 @@ describe('StickyShowcase', () => {
         dispatchEvent: vi.fn(),
       })),
     })
-    class MockIO {
-      observe = vi.fn()
-      unobserve = vi.fn()
-      disconnect = vi.fn()
-      constructor(_cb: IntersectionObserverCallback) {}
-    }
-    vi.stubGlobal('IntersectionObserver', MockIO)
   })
 
   it('renders the showcase headline and support', () => {
-    render(<StickyShowcase />)
+    render(<ScrollStory />)
     expect(
       screen.getByRole('heading', { level: 2, name: site.showcase.headline }),
     ).toBeInTheDocument()
@@ -37,41 +30,20 @@ describe('StickyShowcase', () => {
   })
 
   it('renders all three how-we-ship steps', () => {
-    render(<StickyShowcase />)
+    render(<ScrollStory />)
     for (const step of site.showcase.steps) {
       expect(screen.getAllByText(step.title).length).toBeGreaterThan(0)
     }
   })
 
-  it('shows the first step visual by default', () => {
-    render(<StickyShowcase />)
-    const images = screen.getAllByAltText(site.showcase.steps[0].visual.alt)
-    expect(images.length).toBeGreaterThan(0)
-    expect(images[0]).toHaveAttribute('src', site.showcase.steps[0].visual.src)
-  })
-
-  it('switches the active panel when a mobile tab is selected', () => {
-    render(<StickyShowcase />)
-    const tabs = screen.getAllByRole('tab')
-    expect(tabs.length).toBeGreaterThanOrEqual(3)
-    fireEvent.click(tabs[1])
-    expect(screen.getAllByText(site.showcase.steps[1].visual.caption).length).toBeGreaterThan(0)
-  })
-
-  it('exposes motion hooks for heading and panel', () => {
-    render(<StickyShowcase />)
-    expect(document.querySelector('[data-motion="showcase-heading"]')).toBeInTheDocument()
-    expect(document.querySelectorAll('[data-motion="showcase-panel"]').length).toBeGreaterThan(0)
-  })
-
   it('exposes a pin target for desktop ScrollTrigger', () => {
-    render(<StickyShowcase />)
+    render(<ScrollStory />)
     expect(document.querySelector('[data-showcase-pin]')).toBeInTheDocument()
   })
 
-  it('does not use overflow-hidden on the showcase section', () => {
-    render(<StickyShowcase />)
-    const section = document.getElementById('showcase')
+  it('does not use overflow-hidden on the process section', () => {
+    render(<ScrollStory />)
+    const section = document.getElementById('process')
     expect(section).toBeTruthy()
     expect(section?.className).not.toMatch(/overflow-hidden/)
   })

@@ -19,10 +19,10 @@ describe('Nav', () => {
     expect(homeLink).toHaveAttribute('href', '/')
   })
 
-  it('renders Work link with correct href', () => {
+  it('renders Process link with correct href', () => {
     render(<Nav />)
-    const workLink = screen.getByRole('link', { name: /^work$/i })
-    expect(workLink).toHaveAttribute('href', '#work')
+    const processLink = screen.getByRole('link', { name: /^process$/i })
+    expect(processLink).toHaveAttribute('href', '#process')
   })
 
   it('renders Capabilities link with correct href', () => {

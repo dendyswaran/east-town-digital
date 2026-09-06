@@ -44,9 +44,12 @@ export const site = {
     steps: [
       {
         id: 'listen',
+        index: '01',
+        kicker: 'Listen',
         title: 'Listen in the field',
         blurb:
           'We start with how work really happens: calls, queues, site visits, spreadsheets, and the exceptions that break tidy process maps.',
+        caption: 'Signal from the field before we draw a system.',
         visual: {
           src: '/showcase/listen.png',
           alt: 'White particle field on black with a thin pink tuning curve — listening for signal',
@@ -56,9 +59,12 @@ export const site = {
       },
       {
         id: 'model',
+        index: '02',
+        kicker: 'Model',
         title: 'Model the operation',
         blurb:
           'Then we shape the workflow into software: roles, handoffs, money movement, and the screens people will actually use day to day.',
+        caption: 'Operations become a system people can run.',
         visual: {
           src: '/showcase/model.png',
           alt: 'Particle nebula with pink nodes linking into an emerging structure',
@@ -68,9 +74,12 @@ export const site = {
       },
       {
         id: 'ship',
+        index: '03',
+        kicker: 'Ship',
         title: 'Ship and harden',
         blurb:
           'We put it live with identity, environments, and monitoring so the product stays up after the launch week energy fades.',
+        caption: 'Live systems that stay connected under load.',
         visual: {
           src: '/showcase/ship.png',
           alt: 'Dense particle core with a pink constellation network — a hardened platform',

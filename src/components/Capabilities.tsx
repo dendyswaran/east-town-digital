@@ -1,44 +1,41 @@
-import { site } from '@/content/site'
-import { capabilities } from '@/content/capabilities'
+import { capabilities } from "@/content/capabilities"
+import { site } from "@/content/site"
 
 export function Capabilities() {
   return (
-    <section id="capabilities" className="bg-panel py-24 md:py-32 lg:py-36">
-      <div className="mx-auto max-w-[1180px] px-6 lg:px-16">
-        <div className="mb-14 flex items-center gap-6 md:mb-16">
-          <h2
-            className="text-3xl font-light tracking-tight text-headline md:text-5xl"
-            data-motion="capabilities-heading"
-          >
-            {site.capabilities.headline}
-          </h2>
-          <div aria-hidden="true" className="h-px flex-1 bg-rule" data-motion="capabilities-rule" />
-        </div>
-
-        <div className="grid gap-8 md:grid-cols-3 md:gap-10">
-          {capabilities.map((cap) => (
-            <article
-              key={cap.id}
-              className="group relative min-h-[420px] overflow-hidden rounded-[28px] md:min-h-[500px]"
+    <section
+      id="capabilities"
+      className="relative z-10 bg-canvas py-24 md:py-32"
+      aria-labelledby="capabilities-heading"
+    >
+      <div className="mx-auto max-w-page px-6 lg:px-16">
+        <h2
+          id="capabilities-heading"
+          className="text-3xl font-light tracking-tight text-headline md:text-5xl"
+          data-motion="capabilities-heading"
+        >
+          {site.capabilities.headline}
+        </h2>
+        <div className="mt-8 h-px origin-left bg-hairline md:mt-10" data-motion="capabilities-rule" />
+        <ul className="mt-4">
+          {capabilities.map((item, index) => (
+            <li
+              key={item.id}
               data-motion="capabilities-card"
+              className="grid gap-3 border-b border-hairline py-10 md:grid-cols-12 md:gap-8 md:py-14"
             >
-              <img
-                src={cap.image}
-                alt={`${cap.title} capability visual`}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/5" />
-              <div className="relative z-10 flex h-full min-h-[420px] flex-col justify-end p-8 md:min-h-[500px] md:p-9">
-                <h3 className="text-2xl font-light tracking-tight text-white md:text-3xl">
-                  {cap.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-white/80 md:text-[15px]">
-                  {cap.description}
-                </p>
-              </div>
-            </article>
+              <p className="text-caption tabular-nums tracking-[0.2em] text-accent uppercase md:col-span-2">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 className="text-2xl font-light tracking-tight text-headline md:col-span-4 md:text-3xl">
+                {item.title}
+              </h3>
+              <p className="text-base leading-relaxed text-body md:col-span-6 md:text-lg">
+                {item.description}
+              </p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )
