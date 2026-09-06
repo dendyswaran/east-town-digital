@@ -48,12 +48,14 @@ describe('Motion hooks', () => {
     render(<Hero />)
     expect(document.querySelectorAll('[data-motion="hero-item"]')).toHaveLength(4)
     expect(document.querySelector('[data-motion="hero-visual"]')).toBeInTheDocument()
+    expect(document.querySelector('[data-motion="hero-particles"]')).toBeInTheDocument()
   })
 
   it('StickyShowcase exposes heading and panel hooks', () => {
     render(<StickyShowcase />)
     expect(document.querySelector('[data-motion="showcase-heading"]')).toBeInTheDocument()
     expect(document.querySelectorAll('[data-motion="showcase-panel"]').length).toBeGreaterThan(0)
+    expect(document.querySelector('[data-showcase-pin]')).toBeInTheDocument()
   })
 
   it('Work exposes heading, rule, support, and card hooks', () => {
@@ -66,6 +68,7 @@ describe('Motion hooks', () => {
       site.work.support,
     )
     expect(document.querySelectorAll('[data-motion="work-card"]')).toHaveLength(4)
+    expect(document.querySelectorAll('[data-motion="work-card-image"]').length).toBeGreaterThan(0)
   })
 
   it('Capabilities exposes heading, rule, and card hooks', () => {

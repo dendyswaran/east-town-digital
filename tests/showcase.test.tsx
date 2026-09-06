@@ -19,7 +19,6 @@ describe('StickyShowcase', () => {
         dispatchEvent: vi.fn(),
       })),
     })
-    // IntersectionObserver is used for desktop sticky sync
     class MockIO {
       observe = vi.fn()
       unobserve = vi.fn()
@@ -63,6 +62,18 @@ describe('StickyShowcase', () => {
     render(<StickyShowcase />)
     expect(document.querySelector('[data-motion="showcase-heading"]')).toBeInTheDocument()
     expect(document.querySelectorAll('[data-motion="showcase-panel"]').length).toBeGreaterThan(0)
+  })
+
+  it('exposes a pin target for desktop ScrollTrigger', () => {
+    render(<StickyShowcase />)
+    expect(document.querySelector('[data-showcase-pin]')).toBeInTheDocument()
+  })
+
+  it('does not use overflow-hidden on the showcase section', () => {
+    render(<StickyShowcase />)
+    const section = document.getElementById('showcase')
+    expect(section).toBeTruthy()
+    expect(section?.className).not.toMatch(/overflow-hidden/)
   })
 
   it('showcase copy does not contain forbidden names', () => {

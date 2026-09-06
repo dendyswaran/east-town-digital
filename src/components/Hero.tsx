@@ -8,6 +8,7 @@ export function Hero() {
       {/* Soft particle nebula behind copy — decorative only */}
       <div
         className="hero-particles pointer-events-none absolute inset-0 z-0"
+        data-motion="hero-particles"
         aria-hidden
       >
         <img

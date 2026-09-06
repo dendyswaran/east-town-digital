@@ -18,7 +18,8 @@ export function WorkCard({ item, featured }: WorkCardProps) {
           <img
             src={item.image}
             alt={`${item.name} screenshot`}
-            className="h-full w-full origin-center object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            data-motion="work-card-image"
+            className="h-full w-full origin-center object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04] will-change-transform"
           />
         </div>
       )}

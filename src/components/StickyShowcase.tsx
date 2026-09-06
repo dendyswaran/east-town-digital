@@ -1,7 +1,11 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { site } from '@/content/site'
+
+gsap.registerPlugin(ScrollTrigger)
 
 type ShowcaseStep = (typeof site.showcase.steps)[number]
 
@@ -54,7 +58,13 @@ function NebulaAccent() {
   )
 }
 
-function DemoPanel({ step, reducedMotion }: { step: ShowcaseStep; reducedMotion: boolean }) {
+function DemoPanel({
+  step,
+  imageRefs,
+}: {
+  step: ShowcaseStep
+  imageRefs?: MutableRefObject<(HTMLImageElement | null)[]>
+}) {
   return (
     <figure
       className="relative overflow-hidden rounded-[28px] border border-hairline bg-panel shadow-[0_24px_60px_-28px_rgba(0,0,0,0.65)]"
@@ -62,17 +72,19 @@ function DemoPanel({ step, reducedMotion }: { step: ShowcaseStep; reducedMotion:
       aria-live="polite"
     >
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-raised">
-        {site.showcase.steps.map((s) => {
+        {site.showcase.steps.map((s, i) => {
           const isActive = s.id === step.id
           return (
             <img
               key={s.id}
+              ref={(el) => {
+                if (imageRefs) imageRefs.current[i] = el
+              }}
               src={s.visual.src}
               alt={s.visual.alt}
-              className="absolute inset-0 h-full w-full object-cover object-top transition-opacity ease-out"
+              className="absolute inset-0 h-full w-full object-cover object-top"
               style={{
                 opacity: isActive ? 1 : 0,
-                transitionDuration: reducedMotion ? '0ms' : '420ms',
                 pointerEvents: isActive ? 'auto' : 'none',
               }}
               aria-hidden={!isActive}
@@ -92,7 +104,13 @@ export function StickyShowcase() {
   const steps = site.showcase.steps
   const reducedMotion = usePrefersReducedMotion()
   const [activeIndex, setActiveIndex] = useState(0)
+  const [isDesktop, setIsDesktop] = useState(false)
   const stepRefs = useRef<(HTMLElement | null)[]>([])
+  const desktopImageRefs = useRef<(HTMLImageElement | null)[]>([])
+  const mobileImageRefs = useRef<(HTMLImageElement | null)[]>([])
+  const pinTargetRef = useRef<HTMLDivElement>(null)
+  const desktopRootRef = useRef<HTMLDivElement>(null)
+  const prevIndexRef = useRef(0)
   const scrollingToRef = useRef<number | null>(null)
 
   const setActive = useCallback(
@@ -102,8 +120,99 @@ export function StickyShowcase() {
     [steps.length],
   )
 
+  // Track lg breakpoint for pin vs tabs
   useEffect(() => {
-    if (reducedMotion) return
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const update = () => setIsDesktop(mq.matches)
+    update()
+    mq.addEventListener('change', update)
+    return () => mq.removeEventListener('change', update)
+  }, [])
+
+  // GSAP crossfade when active step changes
+  useEffect(() => {
+    const refs = isDesktop ? desktopImageRefs : mobileImageRefs
+    const images = refs.current.filter(Boolean) as HTMLImageElement[]
+    if (!images.length) return
+
+    const prev = prevIndexRef.current
+    const next = activeIndex
+    prevIndexRef.current = next
+
+    if (reducedMotion || prev === next) {
+      images.forEach((img, i) => {
+        gsap.set(img, { opacity: i === next ? 1 : 0 })
+      })
+      return
+    }
+
+    const outgoing = images[prev]
+    const incoming = images[next]
+    if (!outgoing || !incoming) return
+
+    gsap.killTweensOf(images)
+    gsap.set(incoming, { opacity: 0, zIndex: 2 })
+    gsap.set(outgoing, { zIndex: 1 })
+    gsap
+      .timeline()
+      .to(outgoing, { opacity: 0, duration: 0.38, ease: 'power2.out' }, 0)
+      .to(incoming, { opacity: 1, duration: 0.42, ease: 'power2.out' }, 0.05)
+  }, [activeIndex, reducedMotion, isDesktop])
+
+  // Desktop: ScrollTrigger pin + step sync (Overview-feel)
+  useLayoutEffect(() => {
+    if (reducedMotion || !isDesktop) return
+
+    const root = desktopRootRef.current
+    const pinTarget = pinTargetRef.current
+    const nodes = stepRefs.current.filter(Boolean) as HTMLElement[]
+    if (!root || !pinTarget || !nodes.length) return
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: root,
+        start: 'top top+=112',
+        end: 'bottom bottom',
+        pin: pinTarget,
+        pinSpacing: false,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      })
+
+      nodes.forEach((node, index) => {
+        ScrollTrigger.create({
+          trigger: node,
+          start: 'top center',
+          end: 'bottom center',
+          onEnter: () => {
+            if (scrollingToRef.current === null) setActive(index)
+          },
+          onEnterBack: () => {
+            if (scrollingToRef.current === null) setActive(index)
+          },
+        })
+      })
+    }, root)
+
+    // Refresh after layout / fonts settle so pin distances are correct
+    const refresh = () => ScrollTrigger.refresh()
+    refresh()
+    const t = window.setTimeout(refresh, 120)
+    if (document.fonts?.ready) {
+      void document.fonts.ready.then(refresh)
+    }
+    window.addEventListener('load', refresh)
+
+    return () => {
+      window.clearTimeout(t)
+      window.removeEventListener('load', refresh)
+      ctx.revert()
+    }
+  }, [reducedMotion, isDesktop, setActive, steps.length])
+
+  // Reduced motion / mobile fallback: optional IO for desktop reduced-motion sticky sync
+  useEffect(() => {
+    if (!reducedMotion || !isDesktop) return
 
     const nodes = stepRefs.current.filter(Boolean) as HTMLElement[]
     if (!nodes.length) return
@@ -111,11 +220,9 @@ export function StickyShowcase() {
     const observer = new IntersectionObserver(
       (entries) => {
         if (scrollingToRef.current !== null) return
-
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-
         const top = visible[0]
         if (!top?.target) return
         const idx = nodes.indexOf(top.target as HTMLElement)
@@ -130,7 +237,7 @@ export function StickyShowcase() {
 
     nodes.forEach((node) => observer.observe(node))
     return () => observer.disconnect()
-  }, [reducedMotion, setActive, steps.length])
+  }, [reducedMotion, isDesktop, setActive, steps.length])
 
   const activateStep = (index: number) => {
     setActive(index)
@@ -154,7 +261,7 @@ export function StickyShowcase() {
   return (
     <section
       id="showcase"
-      className="relative overflow-hidden border-y border-hairline bg-canvas py-24 md:py-32"
+      className="relative border-y border-hairline bg-canvas py-24 md:py-32"
       aria-labelledby="showcase-heading"
     >
       <div className="mx-auto max-w-[1180px] px-6 lg:px-16">
@@ -196,12 +303,16 @@ export function StickyShowcase() {
               )
             })}
           </div>
-          <DemoPanel step={active} reducedMotion={reducedMotion} />
+          <DemoPanel step={active} imageRefs={mobileImageRefs} />
           <p className="mt-6 text-base leading-relaxed text-body">{active.blurb}</p>
         </div>
 
-        {/* Desktop: narrative + sticky panel */}
-        <div className="hidden lg:grid lg:grid-cols-12 lg:gap-14 xl:gap-20">
+        {/* Desktop: narrative + ScrollTrigger-pinned panel (or CSS sticky when reduced motion) */}
+        <div
+          ref={desktopRootRef}
+          className="hidden lg:grid lg:grid-cols-12 lg:gap-14 xl:gap-20"
+          data-motion="showcase-desktop"
+        >
           <div className="lg:col-span-5">
             <ol className="space-y-2" data-motion="showcase-steps">
               {steps.map((step, index) => {
@@ -256,9 +367,13 @@ export function StickyShowcase() {
             </ol>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="sticky top-28">
-              <DemoPanel step={active} reducedMotion={reducedMotion} />
+          <div className="relative lg:col-span-7">
+            <div
+              ref={pinTargetRef}
+              className={reducedMotion ? 'sticky top-28' : 'w-full'}
+              data-showcase-pin
+            >
+              <DemoPanel step={active} imageRefs={desktopImageRefs} />
             </div>
           </div>
         </div>
